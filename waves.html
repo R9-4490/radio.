@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>الموجات</title>
+
+<style>
+
+body{
+background:#020617;
+color:white;
+font-family:Arial;
+margin:0;
+}
+
+.header{
+background:#0f172a;
+padding:20px;
+display:flex;
+justify-content:space-between;
+}
+
+.logo{
+color:#00eaff;
+}
+
+.container{
+max-width:600px;
+margin:auto;
+padding:30px;
+}
+
+input{
+width:100%;
+padding:12px;
+border:none;
+border-radius:8px;
+background:#020617;
+color:white;
+}
+
+button{
+padding:12px;
+margin-top:10px;
+background:#00eaff;
+border:none;
+border-radius:8px;
+cursor:pointer;
+}
+
+.wave{
+padding:15px;
+background:#0f172a;
+margin-top:10px;
+border-radius:10px;
+cursor:pointer;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="header">
+
+<div class="logo">📡 Radio Waves</div>
+
+<div onclick="logout()">خروج</div>
+
+</div>
+
+<div class="container">
+
+<h3>ادخل رقم موجة</h3>
+
+<input id="wave">
+
+<button onclick="join()">دخول</button>
+
+<h3>موجات سريعة</h3>
+
+<div class="wave" onclick="go(101)">موجة 101</div>
+<div class="wave" onclick="go(404)">موجة 404</div>
+<div class="wave" onclick="go(777)">موجة 777</div>
+
+</div>
+
+<script>
+
+function join(){
+
+let w=document.getElementById("wave").value
+
+if(w=="") return
+
+go(w)
+
+}
+
+function go(w){
+
+localStorage.setItem("wave",w)
+
+window.location="wave.html"
+
+}
+
+function logout(){
+
+localStorage.removeItem("username")
+
+window.location="index.html"
+
+}
+
+</script>
+
+</body>
+</html>
